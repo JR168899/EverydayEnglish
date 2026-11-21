@@ -463,20 +463,16 @@
     });
     refreshFontButtons();
 
-    /* Wide-screen status strip: search + up next. CSS shows it only
-       at 1441px and up; below that the header keeps its current layout. */
+    /* Wide-screen search strip: search only (Up next removed, JR 2026-11-21).
+       CSS shows it only at 1441px and up; below that the header keeps its
+       current layout. */
     document.querySelectorAll('header.site .bar').forEach(function (bar) {
       if (bar.querySelector('.header-status') || !window.EE_DATA) return;
-      var t = window.EE.continueTarget();
-      var lv = (window.EE_DATA.levels || {})[t.level];
       var strip = document.createElement('div');
       strip.className = 'header-status';
       strip.innerHTML =
         '<div class="header-search"><input type="search" placeholder="Search words &amp; lessons…" aria-label="Search words and lessons" autocomplete="off">' +
-        '<div class="header-search-results" hidden></div></div>' +
-        '<div class="header-next"><span class="header-next-label">Up next</span>' +
-        '<a class="header-next-link" href="day.html?level=' + encodeURIComponent(t.level) + '&amp;day=' + t.day + '">' +
-        window.EE.esc((lv ? lv.name : t.level) + ' · Day ' + t.day + ' — ' + window.EE.dayTitle(t.level, t.day)) + '</a></div>';
+        '<div class="header-search-results" hidden></div></div>';
       bar.appendChild(strip);
       var input = strip.querySelector('input');
       var results = strip.querySelector('.header-search-results');
