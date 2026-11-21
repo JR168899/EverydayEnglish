@@ -681,12 +681,12 @@ header.site .bar .font-size{order:5;flex:0 0 auto;padding:0;margin:0 0 0 auto;bo
      the full-width line was the stray line across the middle. */
   header.site .bar .font-size{position:absolute;right:32px;top:92px;order:unset;flex:none;padding:0;margin:0;border-top:0}
   /* Lower band: search only (Up next removed, JR 2026-11-21).
-     Measured live 2026-11-21 at 1920px: News glyphs start at bar-x 571,
-     A-- starts at bar-x 1110. The strip spans exactly that range
-     (left 571, right 318 = right edge 1090, a 20px gap before A--),
-     so the search box lines up with News on the left and stops at A--
-     on the right. Hidden below 1441px. */
-  .header-status{display:flex;align-items:center;gap:20px;position:absolute;left:571px;right:318px;top:92px}
+     Measured live 2026-11-21 at 1920px: News glyphs at viewport x811,
+     A-- at viewport x1350. The strip is positioned in bar coords
+     (padding box 1440 wide): left 577, right 340 = right edge 1100,
+     so the search box lines up with News on the left and stops ~20px
+     short of A-- on the right. Hidden below 1441px. */
+  .header-status{display:flex;align-items:center;gap:20px;position:absolute;left:577px;right:340px;top:92px}
   .header-search{position:relative;flex:1 1 350px;min-width:220px}
   .header-search input{width:100%;font:inherit;font-size:15px;font-weight:700;padding:10px 14px;border:2px solid var(--border);border-radius:999px;background:#fff;color:var(--text)}
   .header-search input:focus{outline:3px solid var(--primary);outline-offset:1px}
