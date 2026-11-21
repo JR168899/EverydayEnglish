@@ -469,7 +469,6 @@
       if (bar.querySelector('.header-status') || !window.EE_DATA) return;
       var t = window.EE.continueTarget();
       var lv = (window.EE_DATA.levels || {})[t.level];
-      var vc = lv ? window.EE.visitedCount(t.level, lv.days) : { done: 0, total: 0 };
       var strip = document.createElement('div');
       strip.className = 'header-status';
       strip.innerHTML =
@@ -477,8 +476,7 @@
         '<div class="header-search-results" hidden></div></div>' +
         '<div class="header-next"><span class="header-next-label">Up next</span>' +
         '<a class="header-next-link" href="day.html?level=' + encodeURIComponent(t.level) + '&amp;day=' + t.day + '">' +
-        window.EE.esc((lv ? lv.name : t.level) + ' · Day ' + t.day + ' — ' + window.EE.dayTitle(t.level, t.day)) + '</a>' +
-        '<span class="header-next-progress">' + vc.done + ' of ' + vc.total + ' days visited</span></div>';
+        window.EE.esc((lv ? lv.name : t.level) + ' · Day ' + t.day + ' — ' + window.EE.dayTitle(t.level, t.day)) + '</a></div>';
       bar.appendChild(strip);
       var input = strip.querySelector('input');
       var results = strip.querySelector('.header-search-results');
